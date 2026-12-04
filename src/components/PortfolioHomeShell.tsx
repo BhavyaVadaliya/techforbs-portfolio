@@ -7,6 +7,7 @@ import { AtlasPortfolioHome } from "./AtlasPortfolioHome";
 import { BentoPortfolioHome } from "./BentoPortfolioHome";
 import { BroadsheetPortfolioHome } from "./BroadsheetPortfolioHome";
 import { CanvasPortfolioHome } from "./CanvasPortfolioHome";
+import { ChroniclePortfolioHome } from "./ChroniclePortfolioHome";
 import { CommandPortfolioHome } from "./CommandPortfolioHome";
 import { DeckPortfolioHome } from "./DeckPortfolioHome";
 import { EditorialPortfolioHome } from "./EditorialPortfolioHome";
@@ -19,6 +20,7 @@ import { ShowcasePortfolioHome } from "./ShowcasePortfolioHome";
 import { StudioPortfolioHome } from "./StudioPortfolioHome";
 import { TechForbsPortfolioHome } from "./TechForbsPortfolioHome";
 import { TimelinePortfolioHome } from "./TimelinePortfolioHome";
+import { VanguardPortfolioHome } from "./VanguardPortfolioHome";
 
 interface Props {
   initialProjects: Project[];
@@ -204,6 +206,30 @@ export function PortfolioHomeShell({
   if (layoutMode === "monolith") {
     return (
       <MonolithPortfolioHome
+        initialProjects={initialProjects}
+        categories={categories}
+        initialCategory={initialCategory}
+        layoutMode={layoutMode}
+        onLayoutChange={handleLayoutChange}
+      />
+    );
+  }
+
+  if (layoutMode === "vanguard") {
+    return (
+      <VanguardPortfolioHome
+        initialProjects={initialProjects}
+        categories={categories}
+        initialCategory={initialCategory}
+        layoutMode={layoutMode}
+        onLayoutChange={handleLayoutChange}
+      />
+    );
+  }
+
+  if (layoutMode === "chronicle") {
+    return (
+      <ChroniclePortfolioHome
         initialProjects={initialProjects}
         categories={categories}
         initialCategory={initialCategory}

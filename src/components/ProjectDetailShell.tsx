@@ -7,6 +7,7 @@ import { AtlasProjectDetail } from "./AtlasProjectDetail";
 import { BentoProjectDetail } from "./BentoProjectDetail";
 import { BroadsheetProjectDetail } from "./BroadsheetProjectDetail";
 import { CanvasProjectDetail } from "./CanvasProjectDetail";
+import { ChronicleProjectDetail } from "./ChronicleProjectDetail";
 import { CommandProjectDetail } from "./CommandProjectDetail";
 import { DeckProjectDetail } from "./DeckProjectDetail";
 import { EditorialProjectDetail } from "./EditorialProjectDetail";
@@ -18,6 +19,7 @@ import { ShowcaseProjectDetail } from "./ShowcaseProjectDetail";
 import { StudioProjectDetail } from "./StudioProjectDetail";
 import { TechForbsProjectDetail } from "./TechForbsProjectDetail";
 import { TimelineProjectDetail } from "./TimelineProjectDetail";
+import { VanguardProjectDetail } from "./VanguardProjectDetail";
 
 interface Props {
   project: Project;
@@ -191,6 +193,28 @@ export function ProjectDetailShell({
   if (layoutMode === "monolith") {
     return (
       <MonolithProjectDetail
+        project={project}
+        related={related}
+        layoutMode={layoutMode}
+        onLayoutChange={handleLayoutChange}
+      />
+    );
+  }
+
+  if (layoutMode === "vanguard") {
+    return (
+      <VanguardProjectDetail
+        project={project}
+        related={related}
+        layoutMode={layoutMode}
+        onLayoutChange={handleLayoutChange}
+      />
+    );
+  }
+
+  if (layoutMode === "chronicle") {
+    return (
+      <ChronicleProjectDetail
         project={project}
         related={related}
         layoutMode={layoutMode}

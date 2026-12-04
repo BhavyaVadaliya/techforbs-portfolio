@@ -18,13 +18,17 @@ export type PortfolioLayoutMode =
   | "canvas"
   | "command"
   | "atelier"
-  | "monolith";
+  | "monolith"
+  | "vanguard"
+  | "chronicle";
 
 export const LAYOUT_OPTIONS: {
   id: PortfolioLayoutMode;
   label: string;
   hint: string;
 }[] = [
+  { id: "vanguard", label: "Vanguard Cinema", hint: "Horizontal stage & 50/50 lock" },
+  { id: "chronicle", label: "Chronicle Folio", hint: "Pine, parchment & Roman accordion" },
   { id: "atelier", label: "Atelier Award", hint: "Serif + floating cursor preview" },
   { id: "monolith", label: "Monolith Brutal", hint: "Sandstone, lime & ink-flip grid" },
   { id: "canvas", label: "Canvas Lookbook", hint: "Warm ivory & bright visual cards" },

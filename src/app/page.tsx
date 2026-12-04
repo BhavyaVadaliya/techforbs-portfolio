@@ -22,6 +22,8 @@ const VALID_LAYOUTS = new Set<PortfolioLayoutMode>([
   "command",
   "atelier",
   "monolith",
+  "vanguard",
+  "chronicle",
 ]);
 
 export default async function HomePage({
