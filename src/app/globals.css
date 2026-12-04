@@ -38,6 +38,31 @@
   font-family: var(--font-jakarta), "Plus Jakarta Sans", var(--font-inter), Inter, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
+.font-serif-display {
+  font-family: var(--font-serif-display), Georgia, serif;
+}
+
+.font-syne {
+  font-family: var(--font-syne), var(--font-sora), sans-serif;
+}
+
+@keyframes tf-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-tf-marquee {
+  animation: tf-marquee 26s linear infinite;
+}
+
+.animate-tf-marquee:hover {
+  animation-play-state: paused;
+}
+
 .tf-btn-primary {
   background-color: var(--tf-accent);
   color: #ffffff;

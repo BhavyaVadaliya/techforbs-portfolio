@@ -16,13 +16,17 @@ export type PortfolioLayoutMode =
   | "atlas"
   | "broadsheet"
   | "canvas"
-  | "command";
+  | "command"
+  | "atelier"
+  | "monolith";
 
 export const LAYOUT_OPTIONS: {
   id: PortfolioLayoutMode;
   label: string;
   hint: string;
 }[] = [
+  { id: "atelier", label: "Atelier Award", hint: "Serif + floating cursor preview" },
+  { id: "monolith", label: "Monolith Brutal", hint: "Sandstone, lime & ink-flip grid" },
   { id: "canvas", label: "Canvas Lookbook", hint: "Warm ivory & bright visual cards" },
   { id: "command", label: "Command Workspace", hint: "Quick-peek drawer & / search" },
   { id: "atlas", label: "Atlas Split", hint: "Split-viewport stage & paper band" },

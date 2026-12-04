@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import type { Category, Project } from "@/lib/types";
+import { AtelierPortfolioHome } from "./AtelierPortfolioHome";
 import { AtlasPortfolioHome } from "./AtlasPortfolioHome";
 import { BentoPortfolioHome } from "./BentoPortfolioHome";
 import { BroadsheetPortfolioHome } from "./BroadsheetPortfolioHome";
@@ -11,6 +12,7 @@ import { DeckPortfolioHome } from "./DeckPortfolioHome";
 import { EditorialPortfolioHome } from "./EditorialPortfolioHome";
 import { Footer } from "./Footer";
 import { KineticPortfolioHome } from "./KineticPortfolioHome";
+import { MonolithPortfolioHome } from "./MonolithPortfolioHome";
 import { Navbar, type PortfolioLayoutMode } from "./Navbar";
 import { PortfolioCatalog } from "./PortfolioCatalog";
 import { ShowcasePortfolioHome } from "./ShowcasePortfolioHome";
@@ -178,6 +180,30 @@ export function PortfolioHomeShell({
   if (layoutMode === "command") {
     return (
       <CommandPortfolioHome
+        initialProjects={initialProjects}
+        categories={categories}
+        initialCategory={initialCategory}
+        layoutMode={layoutMode}
+        onLayoutChange={handleLayoutChange}
+      />
+    );
+  }
+
+  if (layoutMode === "atelier") {
+    return (
+      <AtelierPortfolioHome
+        initialProjects={initialProjects}
+        categories={categories}
+        initialCategory={initialCategory}
+        layoutMode={layoutMode}
+        onLayoutChange={handleLayoutChange}
+      />
+    );
+  }
+
+  if (layoutMode === "monolith") {
+    return (
+      <MonolithPortfolioHome
         initialProjects={initialProjects}
         categories={categories}
         initialCategory={initialCategory}

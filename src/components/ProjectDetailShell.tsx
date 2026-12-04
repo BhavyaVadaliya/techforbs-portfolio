@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import type { Project } from "@/lib/types";
+import { AtelierProjectDetail } from "./AtelierProjectDetail";
 import { AtlasProjectDetail } from "./AtlasProjectDetail";
 import { BentoProjectDetail } from "./BentoProjectDetail";
 import { BroadsheetProjectDetail } from "./BroadsheetProjectDetail";
@@ -10,6 +11,7 @@ import { CommandProjectDetail } from "./CommandProjectDetail";
 import { DeckProjectDetail } from "./DeckProjectDetail";
 import { EditorialProjectDetail } from "./EditorialProjectDetail";
 import { KineticProjectDetail } from "./KineticProjectDetail";
+import { MonolithProjectDetail } from "./MonolithProjectDetail";
 import type { PortfolioLayoutMode } from "./Navbar";
 import { Navbar } from "./Navbar";
 import { ShowcaseProjectDetail } from "./ShowcaseProjectDetail";
@@ -167,6 +169,28 @@ export function ProjectDetailShell({
   if (layoutMode === "command") {
     return (
       <CommandProjectDetail
+        project={project}
+        related={related}
+        layoutMode={layoutMode}
+        onLayoutChange={handleLayoutChange}
+      />
+    );
+  }
+
+  if (layoutMode === "atelier") {
+    return (
+      <AtelierProjectDetail
+        project={project}
+        related={related}
+        layoutMode={layoutMode}
+        onLayoutChange={handleLayoutChange}
+      />
+    );
+  }
+
+  if (layoutMode === "monolith") {
+    return (
+      <MonolithProjectDetail
         project={project}
         related={related}
         layoutMode={layoutMode}

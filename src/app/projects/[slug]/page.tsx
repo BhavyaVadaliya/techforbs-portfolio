@@ -106,6 +106,8 @@ export default async function ProjectDetailPage({
     "broadsheet",
     "canvas",
     "command",
+    "atelier",
+    "monolith",
   ]);
 
   const initialLayout: PortfolioLayoutMode = VALID_LAYOUTS.has(

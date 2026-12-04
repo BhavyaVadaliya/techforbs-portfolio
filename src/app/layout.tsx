@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans, Sora } from "next/font/google";
+import {
+  Instrument_Serif,
+  Inter,
+  Plus_Jakarta_Sans,
+  Sora,
+  Syne,
+} from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -18,6 +24,19 @@ const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-jakarta",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-serif-display",
+});
+
+const syne = Syne({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-syne",
 });
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://portfolio.techforbs.com";
@@ -56,7 +75,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${sora.variable} ${jakarta.variable}`}
+      className={`${inter.variable} ${sora.variable} ${jakarta.variable} ${instrumentSerif.variable} ${syne.variable}`}
     >
       <body className="min-h-screen bg-[#101010] text-white antialiased selection:bg-[#0077ff]/30">
         {children}

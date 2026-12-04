@@ -20,6 +20,8 @@ const VALID_LAYOUTS = new Set<PortfolioLayoutMode>([
   "broadsheet",
   "canvas",
   "command",
+  "atelier",
+  "monolith",
 ]);
 
 export default async function HomePage({
