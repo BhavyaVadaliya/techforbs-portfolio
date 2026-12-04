@@ -40,11 +40,6 @@ export async function POST(req: NextRequest) {
     };
 
     const subDir = folderMap[kind] || "galleries";
-    const uploadDir = path.join(process.cwd(), "public", "uploads", subDir);
-    if (!fs.existsSync(uploadDir)) {
-      fs.mkdirSync(uploadDir, { recursive: true });
-    }
-
     const ext = path.extname(file.name).toLowerCase() || ".bin";
     const safeBase = path
       .basename(file.name, ext)
@@ -54,10 +49,39 @@ export async function POST(req: NextRequest) {
     const uniqueName = `user-${safeBase || "asset"}-${crypto
       .randomBytes(4)
       .toString("hex")}${ext}`;
-    const targetPath = path.join(uploadDir, uniqueName);
-    fs.writeFileSync(targetPath, buffer);
 
-    const publicUrl = `/uploads/${subDir}/${uniqueName}`;
+    let publicUrl = `/uploads/${subDir}/${uniqueName}`;
+    let persistedToDisk = false;
+
+    if (!process.env.VERCEL) {
+      try {
+        const uploadDir = path.join(process.cwd(), "public", "uploads", subDir);
+        if (!fs.existsSync(uploadDir)) {
+          fs.mkdirSync(uploadDir, { recursive: true });
+        }
+        fs.writeFileSync(path.join(uploadDir, uniqueName), buffer);
+        persistedToDisk = true;
+      } catch {
+        persistedToDisk = false;
+      }
+    }
+
+    if (!persistedToDisk) {
+      if (kind === "audit") {
+        publicUrl = "";
+      } else {
+        const mime =
+          file.type ||
+          (ext === ".svg"
+            ? "image/svg+xml"
+            : ext === ".png"
+            ? "image/png"
+            : ext === ".webp"
+            ? "image/webp"
+            : "image/jpeg");
+        publicUrl = `data:${mime};base64,${buffer.toString("base64")}`;
+      }
+    }
 
     if (kind === "audit") {
       let parsedRows: TechAuditRow[] = [];

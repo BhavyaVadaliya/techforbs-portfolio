@@ -21,10 +21,17 @@ export function generateGallerySvgAsset(params: {
   metrics: { label: string; value: string }[];
   stack: string[];
 }): string {
-  const dir = path.join(process.cwd(), "public", "uploads", "galleries");
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  const publicUrl = `/uploads/galleries/${params.fileName}`;
+  if (process.env.VERCEL) return publicUrl;
 
+  const dir = path.join(process.cwd(), "public", "uploads", "galleries");
   const filePath = path.join(dir, params.fileName);
+  if (fs.existsSync(filePath)) return publicUrl;
+  try {
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  } catch {
+    return publicUrl;
+  }
   const accent = params.accent || "#0077ff";
   const m0 = params.metrics[0] || { label: "Conversion", value: "+42%" };
   const m1 = params.metrics[1] || { label: "Lighthouse", value: "96/100" };
@@ -174,7 +181,11 @@ export function generateGallerySvgAsset(params: {
   ${innerView}
 </svg>`;
 
-  fs.writeFileSync(filePath, svg, "utf8");
+  try {
+    fs.writeFileSync(filePath, svg, "utf8");
+  } catch {
+    // Read-only filesystem fallback (assets are already committed in public/uploads)
+  }
   return `/uploads/galleries/${params.fileName}`;
 }
 
@@ -206,9 +217,17 @@ export function generatePageSpeedScreenshotSvg(params: {
   device: string;
   metrics: PageSpeedMetrics;
 }): string {
+  const publicUrl = `/uploads/pagespeed/${params.fileName}`;
+  if (process.env.VERCEL) return publicUrl;
+
   const dir = path.join(process.cwd(), "public", "uploads", "pagespeed");
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
   const filePath = path.join(dir, params.fileName);
+  if (fs.existsSync(filePath)) return publicUrl;
+  try {
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  } catch {
+    return publicUrl;
+  }
 
   const isAfter = params.phase === "AFTER";
   const statusText = isAfter ? "#059669" : "#dc2626";
@@ -260,6 +279,10 @@ export function generatePageSpeedScreenshotSvg(params: {
   <text x="748" y="574" fill="${statusText}" font-family="Sora, Inter, sans-serif" font-size="26" font-weight="700">${escapeXml(params.metrics.speedIndex)}</text>
 </svg>`;
 
-  fs.writeFileSync(filePath, svg, "utf8");
+  try {
+    fs.writeFileSync(filePath, svg, "utf8");
+  } catch {
+    // Read-only filesystem fallback
+  }
   return `/uploads/pagespeed/${params.fileName}`;
 }

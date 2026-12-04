@@ -1,23 +1,36 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { seedDatabase } from "./seed";
 import type { Category, Project, ProjectInput } from "./types";
 
-const DB_PATH =
-  process.env.DATABASE_PATH ||
-  path.join(process.cwd(), "data", "techforbs-portfolio.db");
+function resolveDbPath(): string {
+  if (process.env.DATABASE_PATH) return process.env.DATABASE_PATH;
+  if (process.env.VERCEL) {
+    return path.join(os.tmpdir(), "techforbs-portfolio.db");
+  }
+  return path.join(process.cwd(), "data", "techforbs-portfolio.db");
+}
+
+const DB_PATH = resolveDbPath();
 
 let dbInstance: DatabaseSync | null = null;
 let seeded = false;
 
 export function getDb(): DatabaseSync {
   if (!dbInstance) {
-    const dir = path.dirname(DB_PATH);
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
+    let targetPath = DB_PATH;
+    try {
+      const dir = path.dirname(targetPath);
+      if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+      }
+      dbInstance = new DatabaseSync(targetPath);
+    } catch {
+      targetPath = path.join(os.tmpdir(), "techforbs-portfolio.db");
+      dbInstance = new DatabaseSync(targetPath);
     }
-    dbInstance = new DatabaseSync(DB_PATH);
     dbInstance.exec(`
       PRAGMA journal_mode = WAL;
       PRAGMA foreign_keys = ON;

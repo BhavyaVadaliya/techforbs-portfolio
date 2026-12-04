@@ -75,11 +75,21 @@ const SEED_CATEGORIES: SeedCategory[] = [
 ];
 
 function writeAuditXlsx(fileName: string, sheetName: string, rows: TechAuditRow[]): string {
+  const publicUrl = `/uploads/audits/${fileName}`;
+  if (process.env.VERCEL) return publicUrl;
+
   const dir = path.join(process.cwd(), "public", "uploads", "audits");
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-  const buf = buildAuditWorkbookBuffer(rows, sheetName);
-  fs.writeFileSync(path.join(dir, fileName), buf);
-  return `/uploads/audits/${fileName}`;
+  const filePath = path.join(dir, fileName);
+  if (fs.existsSync(filePath)) return publicUrl;
+
+  try {
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    const buf = buildAuditWorkbookBuffer(rows, sheetName);
+    fs.writeFileSync(filePath, buf);
+  } catch {
+    // Read-only filesystem fallback (seeded files already exist in public/uploads/audits)
+  }
+  return publicUrl;
 }
 
 export function seedDatabase(db: DatabaseSync): void {
