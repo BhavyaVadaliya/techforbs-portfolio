@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <defs>
+    <radialGradient id="bgGlow1" cx="80%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="#0077ff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#101010" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bgGlow2" cx="15%" cy="85%" r="50%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#101010" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gradMain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0077ff"/>
+      <stop offset="100%" stop-color="#00e5ff"/>
+    </linearGradient>
+    <linearGradient id="gradCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0077ff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="#101010"/>
+  <rect width="1200" height="720" fill="url(#bgGlow1)"/>
+  <rect width="1200" height="720" fill="url(#bgGlow2)"/>
+  
+      <!-- Two Mobile Devices Side by Side -->
+      <rect x="220" y="64" width="310" height="600" rx="34" fill="#13141f" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+      <rect x="325" y="80" width="100" height="18" rx="9" fill="#09090d"/>
+      <rect x="242" y="114" width="266" height="146" rx="14" fill="url(#gradCard)" stroke="#0077ff66"/>
+      <text x="260" y="144" fill="#00e5ff" font-family="Inter, sans-serif" font-size="10" font-weight="700">MOBILE EXPERIENCE</text>
+      <text x="260" y="178" fill="#ffffff" font-family="Sora, Inter, sans-serif" font-size="20" font-weight="700">AllMax Nutrition</text>
+      <rect x="260" y="200" width="128" height="34" rx="17" fill="url(#gradMain)"/>
+      <text x="324" y="221" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Mobile Checkout</text>
+      <rect x="242" y="280" width="266" height="84" rx="12" fill="#181928" stroke="rgba(255,255,255,0.08)"/>
+      <text x="260" y="310" fill="rgba(255,255,255,0.6)" font-family="Inter, sans-serif" font-size="11">Conversion Lift</text>
+      <text x="260" y="344" fill="#00e5ff" font-family="Sora, Inter, sans-serif" font-size="24" font-weight="700">+38%</text>
+      <rect x="242" y="380" width="266" height="84" rx="12" fill="#181928" stroke="rgba(255,255,255,0.08)"/>
+      <text x="260" y="410" fill="rgba(255,255,255,0.6)" font-family="Inter, sans-serif" font-size="11">Mobile PageSpeed</text>
+      <text x="260" y="444" fill="#a0eeb0" font-family="Sora, Inter, sans-serif" font-size="24" font-weight="700">34 → 96</text>
+      <rect x="242" y="480" width="266" height="150" rx="12" fill="#0e0e16" stroke="rgba(255,255,255,0.08)"/>
+      <path d="M 262 595 Q 315 545, 365 562 T 488 514" fill="none" stroke="#00e5ff" stroke-width="3"/>
+
+      <rect x="650" y="64" width="310" height="600" rx="34" fill="#13141f" stroke="rgba(0,229,255,0.35)" stroke-width="2"/>
+      <rect x="755" y="80" width="100" height="18" rx="9" fill="#09090d"/>
+      <text x="676" y="138" fill="#ffffff" font-family="Sora, Inter, sans-serif" font-size="18" font-weight="700">Live Cart &amp; Telemetry</text>
+      <text x="676" y="162" fill="rgba(255,255,255,0.55)" font-family="Inter, sans-serif" font-size="12">Sub-second mobile interactions</text>
+      <rect x="672" y="186" width="266" height="110" rx="12" fill="#181928" stroke="rgba(255,255,255,0.08)"/>
+      <text x="690" y="218" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="600">Instant Edge Hydration</text>
+      <text x="690" y="246" fill="rgba(255,255,255,0.6)" font-family="Inter, sans-serif" font-size="12">Shopify Plus · Liquid · Shopify Functions</text>
+      <text x="690" y="276" fill="#a0eeb0" font-family="Inter, sans-serif" font-size="12" font-weight="600">✓ Core Web Vitals Passed</text>
+      <rect x="672" y="314" width="266" height="110" rx="12" fill="#181928" stroke="rgba(255,255,255,0.08)"/>
+      <text x="690" y="346" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="600">Average Order Value</text>
+      <text x="690" y="388" fill="#00e5ff" font-family="Sora, Inter, sans-serif" font-size="26" font-weight="700">+31%</text>
+      <rect x="672" y="448" width="266" height="50" rx="25" fill="url(#gradMain)"/>
+      <text x="805" y="478" fill="#ffffff" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Verified Mobile UX</text>
+    
+  <text x="1128" y="692" fill="rgba(255,255,255,0.35)" font-family="Inter, sans-serif" font-size="11" text-anchor="end">TECHFORBS ENGINEERING SHOWCASE</text>
+</svg>

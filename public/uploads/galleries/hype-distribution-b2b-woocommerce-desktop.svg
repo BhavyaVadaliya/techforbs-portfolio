@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <defs>
+    <radialGradient id="bgGlow1" cx="80%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#101010" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bgGlow2" cx="15%" cy="85%" r="50%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#101010" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gradMain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0077ff"/>
+      <stop offset="100%" stop-color="#00e5ff"/>
+    </linearGradient>
+    <linearGradient id="gradCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="#101010"/>
+  <rect width="1200" height="720" fill="url(#bgGlow1)"/>
+  <rect width="1200" height="720" fill="url(#bgGlow2)"/>
+  
+      <!-- Browser Frame -->
+      <rect x="70" y="74" width="1060" height="580" rx="18" fill="#13141f" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+      <rect x="70" y="74" width="1060" height="44" rx="18" fill="#181928"/>
+      <rect x="70" y="102" width="1060" height="16" fill="#181928"/>
+      <circle cx="102" cy="96" r="6" fill="#ff5f57"/>
+      <circle cx="124" cy="96" r="6" fill="#febc2e"/>
+      <circle cx="146" cy="96" r="6" fill="#28c840"/>
+      <rect x="340" y="84" width="520" height="24" rx="12" fill="#101010" stroke="rgba(255,255,255,0.08)"/>
+      <text x="600" y="100" fill="rgba(255,255,255,0.55)" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">High-concurrency WooCommerce wholesale platform with tiered ERP pricing &amp; instant SKU ordering</text>
+
+      <!-- Hero Content Area -->
+      <rect x="110" y="150" width="560" height="24" rx="12" fill="#00e5ff22" stroke="#00e5ff66"/>
+      <text x="128" y="166" fill="#00e5ff" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">WORDPRESS &amp; WOOCOMMERCE</text>
+      <text x="110" y="218" fill="#ffffff" font-family="Sora, Inter, sans-serif" font-size="34" font-weight="700">Hype Distribution Wholesale &amp; B2B Portal</text>
+      <text x="110" y="252" fill="rgba(255,255,255,0.68)" font-family="Inter, sans-serif" font-size="15">High-concurrency WooCommerce wholesale platform with tiered ERP pricing &amp; instant SKU ordering</text>
+
+      <!-- CTA Buttons -->
+      <rect x="110" y="282" width="164" height="42" rx="21" fill="url(#gradMain)"/>
+      <text x="192" y="308" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Explore Platform</text>
+      <rect x="290" y="282" width="144" height="42" rx="21" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)"/>
+      <text x="362" y="308" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="500" text-anchor="middle">Architecture</text>
+
+      <!-- Right Preview Panel -->
+      <rect x="690" y="150" width="400" height="250" rx="14" fill="#0e0e16" stroke="rgba(0,229,255,0.25)"/>
+      <rect x="714" y="176" width="352" height="110" rx="10" fill="url(#gradCard)" stroke="rgba(255,255,255,0.08)"/>
+      <path d="M 734 264 Q 795 215, 845 236 T 945 198 T 1044 188" fill="none" stroke="#00e5ff" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="1044" cy="188" r="5" fill="#00e5ff"/>
+      <rect x="714" y="304" width="166" height="74" rx="10" fill="#181928" stroke="rgba(255,255,255,0.08)"/>
+      <text x="730" y="330" fill="rgba(255,255,255,0.55)" font-family="Inter, sans-serif" font-size="11">Self-Serve Orders</text>
+      <text x="730" y="360" fill="#00e5ff" font-family="Sora, Inter, sans-serif" font-size="22" font-weight="700">29% → 84%</text>
+      <rect x="900" y="304" width="166" height="74" rx="10" fill="#181928" stroke="rgba(255,255,255,0.08)"/>
+      <text x="916" y="330" fill="rgba(255,255,255,0.55)" font-family="Inter, sans-serif" font-size="11">Mobile PageSpeed</text>
+      <text x="916" y="360" fill="#a0eeb0" font-family="Sora, Inter, sans-serif" font-size="22" font-weight="700">31 → 95</text>
+
+      <!-- Bottom Feature Cards -->
+      <rect x="110" y="432" width="310" height="184" rx="14" fill="#181928" stroke="rgba(255,255,255,0.09)"/>
+      <circle cx="144" cy="468" r="14" fill="#00e5ff33"/>
+      <text x="144" y="473" fill="#00e5ff" font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle">01</text>
+      <text x="110" y="0" fill="#fff"/>
+      <text x="130" y="516" fill="#ffffff" font-family="Inter, sans-serif" font-size="16" font-weight="600">Self-Serve Orders: 29% → 84%</text>
+      <text x="130" y="544" fill="rgba(255,255,255,0.55)" font-family="Inter, sans-serif" font-size="12">Production telemetry verified post-launch</text>
+      <text x="130" y="586" fill="#00e5ff" font-family="Inter, sans-serif" font-size="12" font-weight="600">WordPress · WooCommerce</text>
+
+      <rect x="445" y="432" width="310" height="184" rx="14" fill="#181928" stroke="rgba(255,255,255,0.09)"/>
+      <circle cx="479" cy="468" r="14" fill="#00e5ff33"/>
+      <text x="479" y="473" fill="#00e5ff" font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle">02</text>
+      <text x="465" y="516" fill="#ffffff" font-family="Inter, sans-serif" font-size="16" font-weight="600">Mobile PageSpeed: 31 → 95</text>
+      <text x="465" y="544" fill="rgba(255,255,255,0.55)" font-family="Inter, sans-serif" font-size="12">Core Web Vitals &amp; mobile responsiveness</text>
+      <text x="465" y="586" fill="#00e5ff" font-family="Inter, sans-serif" font-size="12" font-weight="600">PHP 8.3 · MySQL</text>
+
+      <rect x="780" y="432" width="310" height="184" rx="14" fill="#181928" stroke="rgba(255,255,255,0.09)"/>
+      <circle cx="814" cy="468" r="14" fill="#00e5ff33"/>
+      <text x="814" y="473" fill="#00e5ff" font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle">03</text>
+      <text x="800" y="516" fill="#ffffff" font-family="Inter, sans-serif" font-size="16" font-weight="600">Query Latency: 140ms</text>
+      <text x="800" y="544" fill="rgba(255,255,255,0.55)" font-family="Inter, sans-serif" font-size="12">Automated CI/CD &amp; QA coverage</text>
+      <text x="800" y="586" fill="#a0eeb0" font-family="Inter, sans-serif" font-size="12" font-weight="600">TechForbs Delivery Standard</text>
+    
+  <text x="1128" y="692" fill="rgba(255,255,255,0.35)" font-family="Inter, sans-serif" font-size="11" text-anchor="end">TECHFORBS ENGINEERING SHOWCASE</text>
+</svg>
